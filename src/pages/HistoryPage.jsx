@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet-async";
+import { ArrowRight } from "lucide-react";
 import HistoryGallery from "../components/historyPage/HistoryGallery";
 import ThemeClippings from "../components/historyPage/ThemeClippings";
 import NewspaperArticle from "../components/historyPage/NewspaperArticle";
@@ -22,7 +23,22 @@ const HistoryPage = () => {
             <h1 className="history__title">Hidden Estate</h1>
             <h2 className="history__subtitle">Est. 1925</h2>
             <p className="history-discover-hint">
-                (Click any image to view more!)
+                <span className="history-discover-hint__default">
+                    (Click any image to view more!)
+                </span>
+                {/* Phones show the photos as a swipe row, so say so */}
+                <span className="history-discover-hint__phone">
+                    (Swipe through the photos and tap one to{" "}
+                    <span className="history-discover-hint__nowrap">
+                        view more!)
+                        <ArrowRight
+                            size={16}
+                            strokeWidth={2}
+                            className="history-discover-hint__arrow"
+                            aria-hidden="true"
+                        />
+                    </span>
+                </span>
             </p>
 
             <section className="top-history__container">

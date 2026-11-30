@@ -6,41 +6,70 @@
     overflow-x: clip;
 }
 
+/* Title block - same look as the home and Architecture pages */
 .history__title {
-    font-size: 2.5rem;
-    line-height: 3.2rem;
-    color: var(--ps-terracotta);
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    font-family: "Caveat", "Poiret One", cursive;
+    font-weight: 700;
+    font-size: 3.6rem;
+    line-height: 1.2;
+    color: var(--ps-blue);
+    text-transform: none;
+    letter-spacing: 0.5px;
     text-align: center;
     position: relative;
-    text-shadow: 0.5px 0.5px 0.5px var(--ps-light-shadow);
 }
 
 .history__subtitle {
-    font-size: 1.5rem;
-    color: var(--ps-blue);
+    font-family: Montserrat, sans-serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--ps-terracotta);
+    margin-top: 0.3rem;
     margin-bottom: 1rem;
     position: relative;
-    padding-bottom: 1rem;
-    text-shadow: 0.5px 0.5px 0.5px var(--ps-light-shadow);
+    /* leaves room for the squiggle below */
+    padding-bottom: 2rem;
 }
 
+/* The home page's squiggle, drawn as a mask so it can use the theme color */
 .history__subtitle::after {
     content: "";
     position: absolute;
     bottom: 0;
     left: 50%;
     transform: translateX(-50%);
-    width: 100px;
-    height: 3px;
-    background-color: var(--ps-green);
+    width: 180px;
+    height: 12px;
+    background-color: var(--ps-terracotta);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'%3E%3Cpath d='M2 12 C 40 4, 70 18, 110 10 S 180 2, 220 12 S 270 18, 298 8' fill='none' stroke='black' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E")
+        center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'%3E%3Cpath d='M2 12 C 40 4, 70 18, 110 10 S 180 2, 220 12 S 270 18, 298 8' fill='none' stroke='black' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E")
+        center / 100% 100% no-repeat;
 }
 
 .history-discover-hint {
     text-align: center;
     color: #666;
     font-style: italic;
+}
+
+/* The phone wording is only shown at phone widths (see the 670px block below) */
+.history-discover-hint__phone {
+    display: none;
+}
+
+/* keeps the arrow on the same line as the last word */
+.history-discover-hint__nowrap {
+    white-space: nowrap;
+}
+
+.history-discover-hint__arrow {
+    display: inline-block;
+    margin-left: 0.3rem;
+    vertical-align: -3px;
+    color: var(--ps-terracotta);
 }
 
 .top-history__container {
@@ -67,6 +96,14 @@
 }
 
 @media (max-width: 768px) {
+    .history__title {
+        font-size: 2.8rem;
+    }
+
+    .history__subtitle {
+        font-size: 1rem;
+    }
+
     .history-page h1 {
         font-size: 28px;
     }
@@ -90,9 +127,30 @@
     }
 }
 
+@media (max-width: 670px) {
+    /* Let the phone swipe row run edge to edge, past the page padding */
+    .top-history__container {
+        margin-inline: -2rem;
+    }
+
+    /* Same breakpoint as the swipe row: tell people to swipe, not click */
+    .history-discover-hint__default {
+        display: none;
+    }
+
+    .history-discover-hint__phone {
+        display: inline;
+    }
+}
+
 @media (max-width: 500px) {
     .history {
         padding: 130px 0 60px 0;
+    }
+
+    /* the page has no side padding at this width, so nothing to cancel */
+    .top-history__container {
+        margin-inline: 0;
     }
 
     /* .history has no side padding here, so give the bottom gallery its own

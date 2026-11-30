@@ -100,6 +100,11 @@
     /* max-width: 250px; */
 }
 
+/* Position dots under the phone swipe row (only shown on phones) */
+.gallery-dots {
+    display: none;
+}
+
 /* Hover effects */
 .image-gallery-wrapper.fun-style .img-wrapper:hover,
 .image-gallery-wrapper.fun-style .img-wrapper:focus {
@@ -174,74 +179,138 @@
 }
 
 @media (max-width: 670px) {
-    /* 2x2 collage. This used to be a column-wrapping flexbox with a fixed
-       max-height and vh-sized images: on tall phones (iPhone Plus / Pro Max)
-       the images no longer fit two-per-column, so the flex lines wrapped
-       sideways and pushed the page far past the right edge of the screen.
-       A width-based grid cannot do that, whatever the screen height. */
+    /* Phones: a swipe row. All photos share one height and keep their natural
+       width, so nothing is cropped, and the next photo peeks in from the
+       right to show there is more. This replaced a 2x2 collage whose photos
+       were only ~170px wide and whose titles only appeared on hover (which
+       never happens on a touch screen). */
     .image-gallery-wrapper.fun-style {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        display: flex;
+        flex-direction: row;
+        /* flex-start, not center: content that overflows a centered flex row
+           can't be scrolled to on the left */
+        justify-content: flex-start;
+        align-items: flex-start;
         gap: 1rem;
-        justify-items: center;
-        align-items: center;
         width: 100%;
-        max-width: 400px;
-        /* side padding leaves room for the rotated corners */
-        padding: 2rem 1.25rem 0;
+        max-width: none;
+        /* room around the cards for their tilt and shadow, which a scroll
+           container would otherwise clip */
+        padding: 2rem 1.25rem 1.25rem;
+        /* makes the cards' offsetLeft relative to this row (used by the dots) */
+        position: relative;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 1.25rem;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+    }
+
+    .image-gallery-wrapper.fun-style::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* End spacing after the last card (padding-right is ignored at the end of
+       some scroll containers) */
+    .image-gallery-wrapper.fun-style::after {
+        content: "";
+        flex: 0 0 0.25rem;
     }
 
     .image-gallery-wrapper.fun-style .img-wrapper {
-        width: 100%;
+        flex: 0 0 auto;
+        flex-direction: column;
         margin: 0;
+        background-color: var(--ps-whiter);
+        box-shadow: 0 6px 18px rgba(95, 47, 17, 0.25);
+        scroll-snap-align: start;
     }
 
-    .img-wrapper .fun-style-overlay {
-        font-size: 0.7rem;
-        line-height: 1rem;
-        padding: 0.5rem;
-        justify-content: center;
+    .image-gallery-wrapper.fun-style .img-wrapper:nth-child(odd) {
+        transform: rotate(-1.5deg);
+    }
+
+    .image-gallery-wrapper.fun-style .img-wrapper:nth-child(even) {
+        transform: rotate(1.5deg);
     }
 
     .image-gallery-wrapper.fun-style .img-gallery-img {
-        width: 100%;
-        max-width: 100%;
+        display: block;
+        width: auto;
+        max-width: none;
         max-height: none;
+        height: clamp(220px, 62vw, 300px);
+    }
+
+    /* The hover overlay becomes a caption that is always visible */
+    .image-gallery-wrapper.fun-style .fun-style-overlay {
+        position: static;
+        /* width 0 + min-width 100% makes the caption fit the photo's width
+           instead of stretching the card to the caption's longest line */
+        width: 0;
+        min-width: 100%;
         height: auto;
+        background: none;
+        color: var(--ps-blue);
+        align-items: flex-start;
+        justify-content: flex-start;
+        padding: 0.65rem 0.5rem 0.6rem;
+        font-size: 0.85rem;
+        line-height: 1.35;
+        font-weight: 600;
+        text-align: left;
+        opacity: 1;
     }
 
-    .image-gallery-wrapper.fun-style .img-wrapper:nth-child(2) {
-        transform: rotate(-10deg);
+    .image-gallery-wrapper.fun-style .fun-style-overlay p + p {
+        font-weight: 400;
+        font-style: italic;
+        color: var(--ps-terracotta);
     }
-    .image-gallery-wrapper.fun-style .img-wrapper:nth-child(3) {
-        transform: rotate(10deg);
-    }
-
-    /* .image-gallery-wrapper.fun-style .img-wrapper:nth-child(1) {
-    transform: rotate(0deg);
-  }
-  .image-gallery-wrapper.fun-style .img-wrapper:nth-child(2) {
-    transform: rotate(0deg);
-  }
-  .image-gallery-wrapper.fun-style .img-wrapper:nth-child(3) {
-    transform: rotate(0deg) translateX(-0.5rem);
-  }
-  .image-gallery-wrapper.fun-style .img-wrapper:nth-child(4) {
-    transform: rotate(0deg) translateX(-0.5rem);
-  } */
 
     .image-gallery-wrapper.fun-style .img-wrapper:hover,
     .image-gallery-wrapper.fun-style .img-wrapper:focus {
         transform: rotate(0deg);
         margin: 0;
     }
-}
 
-@media (max-width: 500px) {
-    .img-wrapper .fun-style-overlay {
-        font-size: 0.6rem;
-        line-height: 0.9rem;
-        padding: 0.3rem;
+    .gallery-dots {
+        display: flex;
         justify-content: center;
+    }
+
+    /* A 24px tap target with the visible 8px dot drawn in the middle */
+    .gallery-dot {
+        display: grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        padding: 0;
+        border: 0;
+        background: none;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .gallery-dot::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: rgba(61, 64, 91, 0.25);
+        transition:
+            background-color 0.2s ease,
+            transform 0.2s ease;
+    }
+
+    .gallery-dot.is-active::before {
+        background-color: var(--ps-terracotta);
+        transform: scale(1.25);
+    }
+
+    .gallery-dot:focus-visible {
+        outline: 3px solid var(--ps-blue);
+        outline-offset: -4px;
+        border-radius: 50%;
     }
 }
