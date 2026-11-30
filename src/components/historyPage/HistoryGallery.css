@@ -19,7 +19,9 @@
        instead of forcing the grid (and the whole page) wider than the screen */
     grid-template-columns: repeat(auto-fill, minmax(min(400px, 100%), 1fr));
     width: 100%;
-    max-width: 1000px;
+    /* a little wider than before to make room for the cards' padding, so the
+       photos keep the size they had */
+    max-width: 1080px;
     gap: 3rem;
 }
 
@@ -59,9 +61,18 @@
     transform: rotate(6deg);
 }
 
-/* Image wrapper - grid style spacing */
+/* Image wrapper - grid style: a card holding the photo and its caption */
 .image-gallery-wrapper.grid-style .img-wrapper {
     margin: 0 auto;
+    padding: 1.25rem 1.25rem 0.5rem;
+    background-color: var(--ps-whiter);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+@media (max-width: 500px) {
+    .image-gallery-wrapper.grid-style .img-wrapper {
+        padding: 0.5rem 0.5rem 0.25rem;
+    }
 }
 
 /* Fun style overlay */

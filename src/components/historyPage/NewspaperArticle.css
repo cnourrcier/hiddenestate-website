@@ -1,148 +1,135 @@
-.wrapper-column {
-    display: flex;
-    flex-direction: column;
-}
+/* Newspaper article: two justified columns with a paper "Winter Residents"
+   clipping set into the gutter between them. Sizes that depend on the text
+   are in rem, so the clipping grows with the text if a visitor has enlarged
+   their default font size (it used to be a fixed 260px tall and the list
+   spilled out of it). */
 
-.wrapper-row {
+.newspaper__columns {
     display: flex;
     margin: auto;
     max-width: 1000px;
-    background-color: var(--ps-whiter);
     padding: 1rem;
+    background-color: var(--ps-whiter);
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    /* newspaper-style double rules along the top and bottom */
+    border-block: 4px double rgba(61, 64, 91, 0.55);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.05rem;
 }
 
-.floating-box-one {
-    width: 150px;
-    height: 300px;
-    background-color: transparent;
+/* The clipping sits in a float at the right of the left column. The float is
+   150px wide and the clipping 200px, so the clipping overhangs 100px into the
+   right column, whose spacer float below keeps its text clear. */
+.newspaper__inset {
     float: right;
     position: relative;
-    margin-bottom: 1rem;
-}
-
-.floating-box-two {
-    width: 150px;
-    height: 300px;
-    background-color: transparent;
-    float: left;
-    position: relative;
-    margin-bottom: 1rem;
-}
-
-.inner-box-one {
-    width: 100px;
-    height: 260px;
-    position: absolute;
-    right: 0;
-    bottom: 0;
-}
-
-.inner-text-box {
-    position: relative;
-    width: 200px;
-    height: 100%;
-    font-size: 0.73rem;
     z-index: 2;
+    width: 9.375rem; /* 150px */
+    padding-top: 2.5rem; /* 40px of space above the clipping */
+    margin-bottom: 1rem;
+}
+
+.newspaper__spacer {
+    float: left;
+    width: 9.375rem; /* 150px */
+    height: 18.75rem; /* matches the inset: 40px + 260px */
+    margin-bottom: 1rem;
+}
+
+.newspaper__clipping {
+    width: 12.5rem; /* 200px */
+    min-height: 16.25rem; /* 260px, but it can grow with its text */
+    margin-left: 3.125rem; /* 50px */
     padding-top: 0.5rem;
+    font-size: 0.73rem;
     border: 1px solid #ccc;
     background-image: url("/img/paper-fibers.png");
 }
 
-.list {
-    list-style-type: none;
-}
-
-.box-title {
+.newspaper__clipping-title {
     text-align: center;
     font-weight: bold;
     padding-bottom: 0.3rem;
 }
 
-.boxTitleUnderline {
+.newspaper__clipping-rule {
     width: 75px;
     height: 3px;
-    background-color: var(--ps-whiter);
     margin: auto;
+    background-color: var(--ps-whiter);
 }
 
-.list {
+.newspaper__residents {
+    list-style-type: none;
     padding-top: 0.7rem;
 }
 
-.listItem {
+.newspaper__resident {
     padding-bottom: 0.1rem;
 }
 
-.listItemLeft {
+.newspaper__resident--name {
     padding-left: 0.5rem;
     color: var(--ps-blue);
 }
 
-.listItemRight {
+.newspaper__resident--role {
     padding-left: 1rem;
     padding-bottom: 0.5rem;
     color: var(--ps-terracotta);
 }
 
-.inner-box-two {
-    width: 100px;
-    height: 260px;
-    position: absolute;
-    left: 0;
-    bottom: 0;
-}
-
-/* .text-intro {
-  display: block;
-  font-size: 3.1rem;
-  line-height: 3rem;
-  position: relative;
-  left: 10px;
-  overflow: hidden;
-  margin-bottom: 5px;
-} */
-
-.text-body p {
+.newspaper__text p {
     text-align: justify;
+    /* breaks long words at line ends so justified lines don't gape */
+    hyphens: auto;
     margin: 0 1rem 1rem 1rem;
 }
 
-.text-body .text-highlight {
+/* Drop cap on the first paragraph */
+.newspaper__column:first-child .newspaper__text p:first-child::first-letter {
+    float: left;
+    padding: 0.08em 0.1em 0 0;
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 700;
+    font-size: 3.4em;
+    line-height: 0.8;
+    color: var(--ps-terracotta);
+}
+
+.newspaper__text .newspaper__tagline {
     font-size: 1.5rem;
     margin: 0 1rem;
+    hyphens: manual;
 }
 
 @media (max-width: 850px) {
-    .wrapper-row {
+    .newspaper__columns {
         flex-direction: column;
     }
 
-    .floating-box-one {
-        width: 200px;
-        height: 100%;
-        margin-bottom: 0;
+    .newspaper__spacer {
+        display: none;
+    }
+
+    /* stacked: the clipping floats at the right of the text, no overhang */
+    .newspaper__inset {
+        width: 12.5rem;
+        padding-top: 0;
         margin: 0.5rem 1rem;
     }
 
-    .inner-box-one {
-        width: 200px;
-        position: unset;
-    }
-    .floating-box-two {
-        display: none;
+    .newspaper__clipping {
+        margin-left: 0;
     }
 }
 
 @media (max-width: 550px) {
-    .wrapper-row {
+    .newspaper__columns {
         padding: 1rem 0;
     }
-    .wrapper-column {
-        margin: 0;
-    }
 
-    .floating-box-one {
+    .newspaper__inset {
         display: flex;
         justify-content: center;
         float: unset;
@@ -152,7 +139,12 @@
         padding-bottom: 1rem;
     }
 
-    .text-body p {
+    .newspaper__clipping {
+        flex: none;
+    }
+
+    .newspaper__text p {
         text-align: left;
+        hyphens: manual;
     }
 }

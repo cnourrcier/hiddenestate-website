@@ -1,0 +1,154 @@
+/* Joel Douglas: one sand band, in the style of the home page's press quote */
+
+.douglas-story {
+    max-width: 1000px;
+    margin: 3rem auto;
+    padding: 2.5rem 2rem 3rem;
+    background-color: var(--ps-sand);
+    color: var(--ps-dark-blue);
+    font-family: Montserrat, sans-serif;
+}
+
+.douglas-story__logo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+}
+
+.douglas-story__logo img {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+}
+
+.douglas-story__title {
+    font-family: "Caveat", "Poiret One", cursive;
+    font-weight: 700;
+    font-size: 2.8rem;
+    line-height: 1.2;
+    color: var(--ps-blue);
+}
+
+/* a darker terracotta than the theme's, so small text stays readable on sand */
+.douglas-story__date,
+.douglas-story__attribution {
+    font-style: italic;
+    color: hsl(13, 60%, 38%);
+}
+
+.douglas-story__date {
+    text-align: center;
+    margin: 0.25rem 0 1.5rem;
+}
+
+.douglas-story__quote {
+    max-width: 800px;
+    margin: 0 auto 1.25rem;
+    padding-left: 1.25rem;
+    border-left: 3px solid var(--ps-terracotta);
+    font-style: italic;
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.douglas-story__bio {
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.8;
+}
+
+.douglas-story__squiggle {
+    display: block;
+    width: 180px;
+    height: 12px;
+    margin: 2.5rem auto;
+    color: var(--ps-terracotta);
+}
+
+/* Pool table: photo card beside its quote */
+.douglas-story__table {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+}
+
+.douglas-story__table-photo {
+    flex: none;
+    margin: 0;
+    padding: 1.5rem;
+    background-color: var(--ps-whiter);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    text-align: center;
+}
+
+.douglas-story__table-photo img {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    margin: 0 auto 0.75rem;
+}
+
+.douglas-story__table-photo figcaption {
+    font-size: 0.95rem;
+}
+
+.douglas-story__table-text {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 480px;
+}
+
+.douglas-story__subtitle {
+    margin-bottom: 0.75rem;
+    font-family: "Caveat", "Poiret One", cursive;
+    font-weight: 700;
+    font-size: 2.2rem;
+    line-height: 1.2;
+    color: var(--ps-blue);
+}
+
+.douglas-story__table-text .douglas-story__quote {
+    margin: 0;
+}
+
+.douglas-story__attribution {
+    margin-top: 0.75rem;
+    text-align: right;
+}
+
+@media (max-width: 768px) {
+    .douglas-story__title {
+        font-size: 2.4rem;
+    }
+
+    .douglas-story__table {
+        flex-direction: column;
+        gap: 1.75rem;
+    }
+
+    .douglas-story__table-text {
+        max-width: 560px;
+    }
+
+    .douglas-story__subtitle {
+        text-align: center;
+    }
+}
+
+@media (max-width: 550px) {
+    .douglas-story {
+        margin: 2rem auto;
+        padding: 2rem 1.25rem 2.25rem;
+    }
+
+    .douglas-story__title {
+        font-size: 2.1rem;
+    }
+
+    .douglas-story__table-photo {
+        padding: 1rem;
+    }
+}

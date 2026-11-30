@@ -3,16 +3,18 @@ import "./ClaudeMonet.css";
 
 const ClaudeMonet = () => {
     return (
-        <div className="modal-content">
-            <div className="modal-info">
+        <section className="monet" aria-labelledby="monet-title">
+            <div className="monet__main">
                 <img
                     src={claudeMonetInspiration}
                     alt="Claude Monet - House Among the Palms"
-                    className="modal-main-image"
+                    className="monet__image"
                 />
 
-                <div className="modal-text">
-                    <h2>Claude Monet's Influence on the Hidden Estate</h2>
+                <div className="monet__text">
+                    <h2 id="monet-title" className="monet__title">
+                        Claude Monet's Influence on the Hidden Estate
+                    </h2>
 
                     <p>
                         The estate interior and exterior colors have been
@@ -35,16 +37,15 @@ const ClaudeMonet = () => {
                         roof, which bears striking similarities to the Hidden
                         Estate's aesthetic.
                     </p>
-
-                    <blockquote>
-                        "Color is my daylong obsession, joy, and torment" -
-                        Claude Monet
-                    </blockquote>
                 </div>
             </div>
 
-            <div className="historical-note">
-                <h3>Historical Connection</h3>
+            <blockquote className="monet__quote">
+                "Color is my daylong obsession, joy, and torment" - Claude Monet
+            </blockquote>
+
+            <div className="monet__note">
+                <h3 className="monet__note-title">Historical Connection</h3>
                 <p>
                     This artistic influence represents the cultural exchange
                     between European aesthetics and the developing architectural
@@ -52,7 +53,7 @@ const ClaudeMonet = () => {
                     Estate was established.
                 </p>
             </div>
-        </div>
+        </section>
     );
 };
 

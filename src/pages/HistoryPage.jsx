@@ -3,13 +3,12 @@ import { ArrowRight } from "lucide-react";
 import HistoryGallery from "../components/historyPage/HistoryGallery";
 import ThemeClippings from "../components/historyPage/ThemeClippings";
 import NewspaperArticle from "../components/historyPage/NewspaperArticle";
-import DouglasInterview from "../components/historyPage/DouglasInterview";
+import DouglasStory from "../components/historyPage/DouglasStory";
 import { useModal } from "../context/ModalContext";
 import { topHistoryImages, bottomHistoryImages } from "../data/imagesData";
 import "./HistoryPage.css";
-import PoolTable from "../components/historyPage/PoolTable";
 import ClaudeMonet from "../components/historyPage/ClaudeMonet";
-import ArchitectHighlight from "../components/historyPage/ArchitectHighlight";
+import ArchitectTeaser from "../components/historyPage/ArchitectTeaser";
 
 const HistoryPage = () => {
     const { openModal } = useModal();
@@ -21,7 +20,7 @@ const HistoryPage = () => {
             </Helmet>
 
             <h1 className="history__title">Hidden Estate</h1>
-            <h2 className="history__subtitle">Est. 1925</h2>
+            <p className="history__subtitle">Est. 1925</p>
             <p className="history-discover-hint">
                 <span className="history-discover-hint__default">
                     (Click any image to view more!)
@@ -57,17 +56,13 @@ const HistoryPage = () => {
                 <NewspaperArticle />
             </section>
 
-            <DouglasInterview />
-            <PoolTable />
+            <DouglasStory />
 
-            <ArchitectHighlight />
+            <ArchitectTeaser />
 
             <ClaudeMonet />
 
             <section className="bottom-history__container">
-                <p className="bottom-history-hint">
-                    (click images to view more!)
-                </p>
                 <HistoryGallery
                     className="grid-style"
                     items={bottomHistoryImages}

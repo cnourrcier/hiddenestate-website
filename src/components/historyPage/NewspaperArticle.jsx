@@ -3,61 +3,54 @@ import "./NewspaperArticle.css";
 
 const NewspaperArticle = () => {
     return (
-        <article className="article__wrapper-column">
-            <div className="space" aria-hidden="true"></div>
-            <div className="wrapper-row">
-                <div className="wrapper">
-                    <div className="floating-box-one">
-                        <div className="inner-box-one">
-                            <div
-                                className="inner-text-box"
-                                role="complementary"
-                                aria-labelledby="winter-residents-title"
+        <article className="newspaper">
+            <div className="newspaper__columns">
+                <div className="newspaper__column">
+                    <div className="newspaper__inset">
+                        <div
+                            className="newspaper__clipping"
+                            role="complementary"
+                            aria-labelledby="winter-residents-title"
+                        >
+                            <p
+                                className="newspaper__clipping-title"
+                                id="winter-residents-title"
                             >
-                                <p
-                                    className="box-title"
-                                    id="winter-residents-title"
-                                >
-                                    Winter Residents:
-                                </p>
-                                <div
-                                    className="boxTitleUnderline"
-                                    aria-hidden="true"
-                                ></div>
-                                <ul className="list">
-                                    <li className="listItem listItemLeft">
-                                        Bing and Dixie Crosby
-                                    </li>
-                                    <li className="listItem listItemRight">
-                                        Radio/television personalities
-                                    </li>
-                                    <li className="listItem listItemLeft">
-                                        Sammy Davis Jr
-                                    </li>
-                                    <li className="listItem listItemRight">
-                                        Singer, Actor, Comedian, Dancer,
-                                        Musician
-                                    </li>
-                                    <li className="listItem listItemLeft">
-                                        Maurice Chevalier
-                                    </li>
-                                    <li className="listItem listItemRight">
-                                        French singer/actor
-                                    </li>
-                                    <li className="listItem listItemLeft">
-                                        Bishop Joseph P. Dougherty
-                                    </li>
-                                    <li className="listItem listItemRight">
-                                        First Bishop of Yakima, WA
-                                    </li>
-                                </ul>
-                            </div>
+                                Winter Residents:
+                            </p>
+                            <div
+                                className="newspaper__clipping-rule"
+                                aria-hidden="true"
+                            ></div>
+                            <ul className="newspaper__residents">
+                                <li className="newspaper__resident newspaper__resident--name">
+                                    Bing and Dixie Crosby
+                                </li>
+                                <li className="newspaper__resident newspaper__resident--role">
+                                    Radio/television personalities
+                                </li>
+                                <li className="newspaper__resident newspaper__resident--name">
+                                    Sammy Davis Jr
+                                </li>
+                                <li className="newspaper__resident newspaper__resident--role">
+                                    Singer, Actor, Comedian, Dancer, Musician
+                                </li>
+                                <li className="newspaper__resident newspaper__resident--name">
+                                    Maurice Chevalier
+                                </li>
+                                <li className="newspaper__resident newspaper__resident--role">
+                                    French singer/actor
+                                </li>
+                                <li className="newspaper__resident newspaper__resident--name">
+                                    Bishop Joseph P. Dougherty
+                                </li>
+                                <li className="newspaper__resident newspaper__resident--role">
+                                    First Bishop of Yakima, WA
+                                </li>
+                            </ul>
                         </div>
                     </div>
-                    <div className="text-body">
-                        {/* <b>
-              <span className="text-intro">Hidden Estate</span>
-            </b> */}
+                    <div className="newspaper__text">
                         <p>
                             A prime example of Spanish Colonial Revival
                             architecture and one of the oldest homes in Old Las
@@ -76,11 +69,11 @@ const NewspaperArticle = () => {
                         </p>
                     </div>
                 </div>
-                <div className="wrapper">
-                    <div className="floating-box-two" aria-hidden="true">
-                        <div className="inner-box-two"></div>
-                    </div>
-                    <div className="text-body">
+                <div className="newspaper__column">
+                    {/* Mirrors the clipping's inset so this column's text keeps
+                        clear of the part of the clipping that overhangs it */}
+                    <div className="newspaper__spacer" aria-hidden="true"></div>
+                    <div className="newspaper__text">
                         <p>
                             This estate's legacy is a rich tapestry, interwoven
                             with the stories of remarkable individuals whose
@@ -98,7 +91,7 @@ const NewspaperArticle = () => {
                             Statues of St. Francis from that period still exist
                             on the property. And many more …
                         </p>
-                        <p className="text-highlight">
+                        <p className="newspaper__tagline">
                             <i>...if these walls could talk!</i>
                         </p>
                     </div>

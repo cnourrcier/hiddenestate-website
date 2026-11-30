@@ -1,0 +1,100 @@
+/* Architect teaser: photo beside text and a button, like the home page's
+   weddings section */
+
+.architect-teaser {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    max-width: 1000px;
+    margin: 3rem auto;
+    font-family: Montserrat, sans-serif;
+    color: var(--ps-blue);
+}
+
+.architect-teaser__photo {
+    flex: 1 1 55%;
+    min-width: 0;
+}
+
+.architect-teaser__photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: sepia(10%);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+    transition: filter 0.3s ease;
+}
+
+.architect-teaser__photo:hover img {
+    filter: sepia(0%);
+}
+
+.architect-teaser__content {
+    flex: 1 1 45%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.architect-teaser__title {
+    font-family: "Caveat", "Poiret One", cursive;
+    font-weight: 700;
+    font-size: 2.8rem;
+    line-height: 1.15;
+    text-align: left;
+    color: var(--ps-blue);
+}
+
+.architect-teaser__text {
+    padding-left: 1rem;
+    border-left: 3px solid var(--ps-terracotta);
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.architect-teaser__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.5rem;
+    padding: 1rem 1.5rem;
+    background-color: var(--ps-sand);
+    border: 1px solid var(--ps-blue);
+    color: var(--ps-blue);
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+.architect-teaser__button:hover,
+.architect-teaser__button:focus-visible {
+    background-color: var(--ps-blue);
+    color: var(--ps-whiter);
+}
+
+@media (max-width: 768px) {
+    .architect-teaser {
+        flex-direction: column;
+        gap: 1.75rem;
+        margin: 2.5rem auto;
+    }
+
+    .architect-teaser__content {
+        align-items: center;
+        padding: 0 1.5rem;
+        text-align: center;
+    }
+
+    .architect-teaser__title {
+        font-size: 2.4rem;
+        text-align: center;
+    }
+
+    .architect-teaser__text {
+        text-align: left;
+    }
+}

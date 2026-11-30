@@ -1,87 +1,118 @@
-.modal-content {
+/* Claude Monet section: a plain card (the sections above and below it are
+   sand and photo), in the home page's style */
+
+.monet {
     max-width: 1000px;
-    margin: 3rem auto 0 auto;
-    padding: 2rem;
-    font-family: "Arial", sans-serif;
+    margin: 3rem auto;
+    padding: 2.5rem 2rem;
     background-color: var(--ps-whiter);
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    font-family: Montserrat, sans-serif;
+    color: var(--ps-blue);
 }
 
-/* Flex layout for image and text */
-.modal-info {
+.monet__main {
     display: flex;
-    /* flex-direction: row-reverse; */
-    gap: 2rem;
-    align-items: flex-start;
+    align-items: center;
+    gap: 2.5rem;
 }
 
-/* Image styling */
-.modal-main-image {
+.monet__image {
+    flex: none;
     width: 100%;
     max-width: 450px;
     height: auto;
-    border-radius: 6px;
 }
 
-/* Text content container */
-.modal-text {
-    flex: 1;
+.monet__text {
+    flex: 1 1 0;
+    min-width: 0;
 }
 
-/* Heading styles */
-.modal-text h2 {
-    color: var(--ps-terracotta); /* A pink color reminiscent of Monet's house */
-    font-size: 1.8rem;
-    margin-top: 0;
+.monet__title {
     margin-bottom: 1.25rem;
-    border-bottom: 2px solid hsl(13, 68%, 97%);
-    padding-bottom: 0.5rem;
+    font-family: "Caveat", "Poiret One", cursive;
+    font-weight: 700;
+    font-size: 2.8rem;
+    line-height: 1.15;
+    text-align: left;
+    color: var(--ps-blue);
 }
 
-.historical-note h3 {
-    color: var(--ps-terracotta);
-    font-size: 1.4rem;
-    margin-bottom: 0.75rem;
-}
-
-/* Paragraph styling */
-.modal-text p {
-    line-height: 1.6;
+.monet__text p {
     margin-bottom: 1rem;
+    line-height: 1.8;
 }
 
-/* Blockquote styling */
-.modal-text blockquote {
-    font-style: italic;
-    border-left: 3px solid var(--ps-green);
-    padding-left: 1rem;
-    margin: 1.5rem 0;
-    color: var(--ps-grey);
-}
-
-/* Historical note section */
-.historical-note {
-    /* background-color: hsl(13, 68%, 97%); */
-    padding: 1rem 0;
-    line-height: 1.6;
-}
-
-.historical-note p {
+.monet__text p:last-child {
     margin-bottom: 0;
 }
 
-/* Responsive design */
+/* Pull-quote, as a sand block like the home page's press quote */
+.monet__quote {
+    margin: 2rem 0;
+    padding: 1.5rem 2rem;
+    background-color: var(--ps-sand);
+    font-family: "Caveat", "Poiret One", cursive;
+    font-weight: 700;
+    font-size: 2rem;
+    line-height: 1.35;
+    text-align: center;
+    color: var(--ps-dark-blue);
+}
+
+.monet__note {
+    text-align: center;
+}
+
+.monet__note-title {
+    margin-bottom: 0.5rem;
+    font-family: "Playfair Display", Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.4rem;
+    line-height: 1.3;
+    color: var(--ps-terracotta);
+}
+
+.monet__note p {
+    max-width: 760px;
+    margin: 0 auto;
+    line-height: 1.8;
+}
+
 @media (max-width: 768px) {
-    .modal-info {
+    .monet__main {
         flex-direction: column;
+        gap: 1.5rem;
     }
 
-    .modal-main-image {
+    .monet__image {
         max-width: 100%;
-        margin-bottom: 1.5rem;
     }
 
-    .historical-note h3 {
+    .monet__title {
         text-align: center;
+        font-size: 2.4rem;
+    }
+
+    .monet__quote {
+        font-size: 1.7rem;
+    }
+}
+
+@media (max-width: 550px) {
+    .monet {
+        margin: 2rem auto;
+        padding: 2rem 1.25rem;
+    }
+
+    .monet__title {
+        font-size: 2.1rem;
+    }
+
+    .monet__quote {
+        padding: 1.25rem 1rem;
+        font-size: 1.5rem;
     }
 }
