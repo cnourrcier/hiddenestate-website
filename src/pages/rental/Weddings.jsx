@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
+import { CAPACITY } from "../../data/capacity";
 import "./Rental.css";
 
 const Weddings = () => {
@@ -87,6 +88,11 @@ const Weddings = () => {
                                 ceremony, a grand reception, or a romantic
                                 commitment ceremony, this storied estate offers
                                 the perfect setting.
+                            </p>
+                            <p className="rental__capacity">
+                                <strong>Capacity:</strong> seated dinner{" "}
+                                {CAPACITY.seated}, reception{" "}
+                                {CAPACITY.reception}
                             </p>
 
                             <h3 className="red">The Perfect Location</h3>

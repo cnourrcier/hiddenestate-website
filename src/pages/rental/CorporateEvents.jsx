@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
+import { CAPACITY } from "../../data/capacity";
 import "./Rental.css";
 
 const CorporateEvents = () => {
@@ -136,8 +137,10 @@ const CorporateEvents = () => {
                                 Occasion
                             </h3>
                             <p>
-                                Hidden Estate can accommodate 200+ guests across
-                                a variety of stunning venues:{" "}
+                                Hidden Estate can accommodate {CAPACITY.seated}{" "}
+                                guests for a seated dinner and{" "}
+                                {CAPACITY.reception} for a reception, across a
+                                variety of stunning venues:{" "}
                             </p>
                             <ul className="rental__list-with-emoji">
                                 {corporateVenueList.map((venue, index) => (

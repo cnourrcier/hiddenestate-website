@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
+import { CAPACITY } from "../../data/capacity";
 import "./Rental.css";
 
 const DinnerParties = () => {
@@ -20,7 +21,7 @@ const DinnerParties = () => {
         },
         {
             emoji: "✨",
-            name: "Grand Banquets: Accommodate 200+ guests for a lavish outdoor dinner under the stars.",
+            name: `Grand Banquets: Accommodate ${CAPACITY.seated} guests for a lavish outdoor dinner under the stars.`,
         },
     ];
 

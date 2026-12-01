@@ -140,6 +140,12 @@
     margin-bottom: 0;
 }
 
+/* Guest capacity line on the Weddings page */
+.rental__list-container p.rental__capacity {
+    padding-left: 1rem;
+    border-left: 3px solid var(--ps-terracotta);
+}
+
 .rental__img-container {
     width: 100%;
     display: flex;

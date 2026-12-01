@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
+import { CAPACITY } from "../../data/capacity";
 import "./Rental.css";
 
 const FilmLocation = () => {
@@ -22,8 +23,7 @@ const FilmLocation = () => {
         },
         {
             feature: "Versatile Spaces",
-            description:
-                "Expansive exterior grounds spanning an acre, ideal for large-scale filming, events, and parties accommodating 200+ guests.",
+            description: `Expansive exterior grounds spanning an acre, ideal for large-scale filming, events, and parties accommodating ${CAPACITY.reception} guests.`,
         },
         {
             feature: "Authentic Atmosphere",
