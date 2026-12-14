@@ -15,22 +15,16 @@ export const estateImages = [
         alt: "Description of image 1",
     },
     {
-        id: "estate-3",
-        source: `${import.meta.env.VITE_CLOUDFLARE_IMAGE_URL}/40d1d2a5-3385-42a0-ea05-1456f5564500/public`,
-        name: "20241122_145440 small.jpg",
-        alt: "Description of image 1",
+        id: "estate-13",
+        source: `${import.meta.env.VITE_CLOUDFLARE_IMAGE_URL}/2097e8a5-90c4-49b1-a405-2da9d98b9c00/public`,
+        name: "IMG_7986 small.jpg",
+        alt: "Portrait photo",
     },
     {
         id: "estate-4",
         source: `${import.meta.env.VITE_CLOUDFLARE_IMAGE_URL}/925c3886-11c4-4c35-25e2-648bd7663b00/public`,
         name: "_I1A0308 small.jpg",
         alt: "Description of image 1",
-    },
-    {
-        id: "estate-5",
-        source: `${import.meta.env.VITE_CLOUDFLARE_IMAGE_URL}/9aba02f4-3f30-4619-daf9-457f2a985c00/public`,
-        name: "_I1A0456 small.jpg",
-        alt: "Description of image 2",
     },
     {
         id: "estate-6",
@@ -42,12 +36,6 @@ export const estateImages = [
         id: "estate-7",
         source: `${import.meta.env.VITE_CLOUDFLARE_IMAGE_URL}/a62dfd6a-8755-4789-2236-e26b3dee2200/public`,
         name: "_I1A0464 small.jpg",
-        alt: "Portrait photo",
-    },
-    {
-        id: "estate-8",
-        source: `${import.meta.env.VITE_CLOUDFLARE_IMAGE_URL}/aceab53d-ed29-4aa3-49de-c11892d03400/public`,
-        name: "_I1A0483 small.jpg",
         alt: "Portrait photo",
     },
     {
@@ -69,16 +57,15 @@ export const estateImages = [
         alt: "Portrait photo",
     },
     {
-        id: "estate-12",
-        source: `${import.meta.env.VITE_CLOUDFLARE_IMAGE_URL}/9cb86f43-0bad-4796-42fa-877aec234200/public`,
-        name: "IMG_7982 small.jpg",
-        alt: "Portrait photo",
+        id: "estate-35",
+        source: `${import.meta.env.VITE_CLOUDFLARE_IMAGE_URL}/0a16ab0d-db08-41b7-9d59-1cdda3910a00/public`,
+        alt: "Close-up of a vintage black convertible",
     },
     {
-        id: "estate-13",
-        source: `${import.meta.env.VITE_CLOUDFLARE_IMAGE_URL}/2097e8a5-90c4-49b1-a405-2da9d98b9c00/public`,
-        name: "IMG_7986 small.jpg",
-        alt: "Portrait photo",
+        id: "estate-3",
+        source: `${import.meta.env.VITE_CLOUDFLARE_IMAGE_URL}/40d1d2a5-3385-42a0-ea05-1456f5564500/public`,
+        name: "20241122_145440 small.jpg",
+        alt: "Description of image 1",
     },
     {
         id: "estate-14",
@@ -117,18 +104,6 @@ export const estateImages = [
         alt: "Portrait photo",
     },
     {
-        id: "estate-20",
-        source: `${import.meta.env.VITE_CLOUDFLARE_IMAGE_URL}/5cf54318-ab95-4e94-3f13-00c2af6b2100/public`,
-        name: "IMG_8005 small.jpg",
-        alt: "Portrait photo",
-    },
-    {
-        id: "estate-21",
-        source: `${import.meta.env.VITE_CLOUDFLARE_IMAGE_URL}/af7c8340-70f7-42b6-5451-5610145f8100/public`,
-        name: "IMG_8006 small.jpg",
-        alt: "Portrait photo",
-    },
-    {
         id: "estate-22",
         source: `${import.meta.env.VITE_CLOUDFLARE_IMAGE_URL}/cc245545-f707-44d0-04b2-ce056533a400/public`,
         name: "IMG_8014 small.jpg",
@@ -159,12 +134,6 @@ export const estateImages = [
         alt: "Portrait photo",
     },
     {
-        id: "estate-27",
-        source: `${import.meta.env.VITE_CLOUDFLARE_IMAGE_URL}/d6edd742-18d8-42cd-b8dc-4770f8402b00/public`,
-        name: "IMG_8037 small.jpg",
-        alt: "Portrait photo",
-    },
-    {
         id: "estate-28",
         source: `${import.meta.env.VITE_CLOUDFLARE_IMAGE_URL}/5e341c9a-adb9-4c29-3326-8cee8fa62b00/public`,
         name: "IMG_8038 small.jpg",
@@ -181,6 +150,37 @@ export const estateImages = [
         source: `${import.meta.env.VITE_CLOUDFLARE_IMAGE_URL}/4326de22-e88c-4d6a-2539-461e19871c00/public`,
         name: "IMG_8046 small.jpg",
         alt: "Portrait photo",
+    },
+    {
+        id: "estate-31",
+        source: `${import.meta.env.VITE_CLOUDFLARE_IMAGE_URL}/517ba5a0-d26a-4cd0-d0ac-1e3224ba4b00/public`,
+        alt: "Catered buffet spread on a wooden table beneath the pergola",
+    },
+    {
+        id: "estate-32",
+        source: `${import.meta.env.VITE_CLOUDFLARE_IMAGE_URL}/26cc02a8-963b-4e8c-226f-946e12e62800/public`,
+        alt: "Vintage black convertible parked on the driveway",
+    },
+    {
+        id: "estate-33",
+        source: `${import.meta.env.VITE_CLOUDFLARE_IMAGE_URL}/2dfcf05b-7014-410b-318b-83a1cc424600/public`,
+        alt: "Outdoor bar and grill setup with a decorative tile backsplash",
+    },
+    {
+        id: "estate-34",
+        source: `${import.meta.env.VITE_CLOUDFLARE_IMAGE_URL}/a408cfa7-cbde-4301-1d05-da3e0ff04a00/public`,
+        alt: "Cocktail tables with fresh flowers on the lawn",
+    },
+    {
+        id: "estate-12",
+        source: `${import.meta.env.VITE_CLOUDFLARE_IMAGE_URL}/9cb86f43-0bad-4796-42fa-877aec234200/public`,
+        name: "IMG_7982 small.jpg",
+        alt: "Portrait photo",
+    },
+    {
+        id: "estate-36",
+        source: `${import.meta.env.VITE_CLOUDFLARE_IMAGE_URL}/7f58e161-b774-4e9c-45ef-2e2d9c4c3500/public`,
+        alt: "Sunrise light on the mountains above the lawn and pool area",
     },
 ];
 
