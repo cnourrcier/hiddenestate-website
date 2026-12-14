@@ -8,10 +8,23 @@ const website = window.location.hostname;
 const bookingUrl =
     "https://www.naturalretreats.com/destinations/palm-springs/city-of-palm-springs/properties/hidden-estate-446";
 
+// Choices for the "how did you learn about the property" menu
+const REFERRAL_OPTIONS = [
+    "Wedding Wire",
+    "The Knot",
+    "Visit Palm Springs",
+    "Friend Recommendation",
+    "General Search",
+    "Wedding Planner",
+];
+const OTHER_OPTION = "Other";
+
 const emptyForm = {
     name: "",
     email: "",
     phone: "",
+    referral: "",
+    referralOther: "",
     message: "",
     website,
 };
@@ -86,11 +99,19 @@ const ContactPage = () => {
         try {
             // Send email via backend. The server adds the phone number to the
             // email as its own "Phone:" line.
+            // "Other" is sent along with whatever the person typed in.
+            const { referralOther, ...fields } = formData;
+            const otherText = referralOther.trim();
+            const referral =
+                formData.referral === OTHER_OPTION && otherText
+                    ? `${OTHER_OPTION}: ${otherText}`
+                    : formData.referral;
             const response = await axios.post(
                 `${import.meta.env.VITE_API_BASE_URL}/api/send-email`,
                 {
-                    ...formData,
+                    ...fields,
                     phone: formData.phone.trim(),
+                    referral,
                 }
             );
             console.log("Form submitted:", response.data);
@@ -220,6 +241,42 @@ const ContactPage = () => {
                             </div>
 
                             <div className="contact__field">
+                                <label htmlFor="referral">
+                                    How did you learn about the property?
+                                    (optional)
+                                </label>
+                                <select
+                                    id="referral"
+                                    name="referral"
+                                    value={formData.referral}
+                                    onChange={handleChange}
+                                >
+                                    <option value="">Select one</option>
+                                    {REFERRAL_OPTIONS.map(option => (
+                                        <option key={option} value={option}>
+                                            {option}
+                                        </option>
+                                    ))}
+                                    <option value={OTHER_OPTION}>
+                                        {OTHER_OPTION}
+                                    </option>
+                                </select>
+                                {formData.referral === OTHER_OPTION && (
+                                    <input
+                                        type="text"
+                                        id="referralOther"
+                                        name="referralOther"
+                                        className="contact__referral-other"
+                                        value={formData.referralOther}
+                                        onChange={handleChange}
+                                        placeholder="Please tell us how you found us"
+                                        aria-label="Other: how did you learn about the property?"
+                                        maxLength={100}
+                                    />
+                                )}
+                            </div>
+
+                            <div className="contact__field">
                                 <label htmlFor="message">Message</label>
                                 <textarea
                                     id="message"
@@ -233,7 +290,8 @@ const ContactPage = () => {
                             </div>
 
                             <p className="contact__required-note">
-                                All fields are required.
+                                All fields are required except where marked
+                                optional.
                             </p>
 
                             <button
@@ -243,10 +301,12 @@ const ContactPage = () => {
                             >
                                 {isLoading ? (
                                     <>
-                                        <i
-                                            className="fas fa-spinner fa-spin"
-                                            style={{ marginRight: "8px" }}
-                                        ></i>
+                                        {/* The icon sits in a span because the Font Awesome script
+                                            swaps <i> tags for <svg> tags, which breaks React when
+                                            it later removes a bare <i> */}
+                                        <span style={{ marginRight: "8px" }}>
+                                            <i className="fas fa-spinner fa-spin"></i>
+                                        </span>
                                         Sending...
                                     </>
                                 ) : (

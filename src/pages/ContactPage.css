@@ -100,6 +100,7 @@
 }
 
 .contact__field input,
+.contact__field select,
 .contact__field textarea {
     width: 100%;
     padding: 0.7rem 0.9rem;
@@ -109,6 +110,25 @@
     font-family: Montserrat, sans-serif;
     font-size: 1rem;
     color: var(--ps-blue);
+}
+
+/* Drop-down: custom arrow so it matches the text fields */
+.contact__field select {
+    appearance: none;
+    padding-right: 2.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%233d405b' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+    cursor: pointer;
+}
+
+.contact__field select:invalid,
+.contact__field select:has(option[value=""]:checked) {
+    color: #6b6f86;
+}
+
+.contact__field .contact__referral-other {
+    margin-top: 0.6rem;
 }
 
 .contact__field textarea {
@@ -122,6 +142,7 @@
 }
 
 .contact__field input:focus,
+.contact__field select:focus,
 .contact__field textarea:focus {
     outline: none;
     border-color: var(--ps-terracotta);
