@@ -13,7 +13,7 @@ const EstateCollage = () => {
             </div>
             <div className="estate-collage__side">
                 <img
-                    src={`${import.meta.env.VITE_CLOUDFLARE_IMAGE_URL}/a6bd670e-d588-45a4-d0d0-fc146b8d9300/public`}
+                    src={`${import.meta.env.VITE_CLOUDFLARE_IMAGE_URL}/d2ff19e2-dad5-44e2-709a-a8ecbf4f0400/public`}
                     alt="Daytime pool and patio with mountain views at Hidden Estate"
                     className="estate-collage__img"
                     loading="lazy"
